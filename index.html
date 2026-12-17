@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sunset Keys">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<title>Sunset Keys</title>
+<style>
+html,body{margin:0;height:100%;background:#0d0716;overflow:hidden;overscroll-behavior:none;color:#fff;font-family:-apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none;background:#0d0716}
+.cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;background:linear-gradient(#2a1140,#0d0716)}
+h1{margin:0;font-size:min(13vw,64px);font-style:italic;color:#ff9e40}
+#bar{width:min(70vw,360px);height:8px;border-radius:4px;background:#ffffff26;overflow:hidden}#fill{height:100%;width:0;background:#ff5c99}
+p{margin:0;opacity:.8;line-height:1.5}
+#turn{display:none;z-index:5}
+@media (orientation:portrait) and (pointer:coarse){#turn{display:flex}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+<div id="load" class="cover"><h1>Sunset Keys</h1><div id="bar"><div id="fill"></div></div><p id="msg">Yükleniyor…</p><p id="tip" hidden>Tam ekran için: Paylaş → Ana Ekrana Ekle</p></div>
+<div id="turn" class="cover"><h1>Sunset Keys</h1><p>Oynamak için telefonunu yan çevir.<br>Dönmüyorsa Denetim Merkezi'nden yön kilidini kapat.</p></div>
+<script>
+const el = id => document.getElementById(id), canvas = el("c");
+for (const e of ["touchmove", "gesturestart", "contextmenu"]) document.addEventListener(e, x => x.preventDefault(), { passive: false });
+const phone = matchMedia("(pointer:coarse)").matches;
+if (phone && !navigator.standalone && /iPhone|iPad/.test(navigator.userAgent)) el("tip").hidden = false;
+const config = {
+  dataUrl: "Build/2d6ffb1740ab51fb9b6822ac5e090e2c.data.unityweb", frameworkUrl: "Build/0ef6248fc47420f25efefb2bfcaf1184.framework.js.unityweb", codeUrl: "Build/a8e024fd22c4a806c28df80a672af941.wasm.unityweb",
+  streamingAssetsUrl: "StreamingAssets", companyName: "Sunset Keys", productName: "Sunset Keys", productVersion: "1.0",
+  matchWebGLToCanvasSize: true, devicePixelRatio: Math.min(devicePixelRatio || 1, phone ? 1.5 : 2)
+};
+const s = document.createElement("script");
+s.src = "Build/daa905634f5e562e57c995e10b770650.loader.js";
+const fail = m => { el("msg").textContent = "Oyun açılamadı: " + m; };
+s.onerror = () => fail("dosya indirilemedi. İnternetini kontrol edip sayfayı yenile.");
+s.onload = () => createUnityInstance(canvas, config, p => {
+  el("fill").style.width = p * 100 + "%";
+  el("msg").textContent = p < 0.9 ? "Yükleniyor… %" + Math.round(p * 100) : "Şehir kuruluyor…";
+}).then(u => { window.unityInstance = u; el("load").remove(); canvas.focus(); }).catch(fail);
+document.body.appendChild(s);
+</script>
+</body>
+</html>
