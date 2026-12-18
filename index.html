@@ -30,12 +30,12 @@ for (const e of ["touchmove", "gesturestart", "contextmenu"]) document.addEventL
 const phone = matchMedia("(pointer:coarse)").matches;
 if (phone && !navigator.standalone && /iPhone|iPad/.test(navigator.userAgent)) el("tip").hidden = false;
 const config = {
-  dataUrl: "Build/2d6ffb1740ab51fb9b6822ac5e090e2c.data.unityweb", frameworkUrl: "Build/0ef6248fc47420f25efefb2bfcaf1184.framework.js.unityweb", codeUrl: "Build/a8e024fd22c4a806c28df80a672af941.wasm.unityweb",
+  dataUrl: "Build/54a8f258314eeb609ee49a13809d1028.data", frameworkUrl: "Build/f4483d91e9cb01eba2cdf66ceb4f4b84.framework.js", codeUrl: "Build/915f307208a57858fd3a41fdceca8fa6.wasm",
   streamingAssetsUrl: "StreamingAssets", companyName: "Sunset Keys", productName: "Sunset Keys", productVersion: "1.0",
   matchWebGLToCanvasSize: true, devicePixelRatio: Math.min(devicePixelRatio || 1, phone ? 1.5 : 2)
 };
 const s = document.createElement("script");
-s.src = "Build/daa905634f5e562e57c995e10b770650.loader.js";
+s.src = "Build/4dd1cd938d0bf9edec4a1a3d008fa13b.loader.js";
 const fail = m => { el("msg").textContent = "Oyun açılamadı: " + m; };
 s.onerror = () => fail("dosya indirilemedi. İnternetini kontrol edip sayfayı yenile.");
 s.onload = () => createUnityInstance(canvas, config, p => {
